@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "total_issues": 3,
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "config.py",
+      "line_numbers": [1, 2],
+      "original": "API_URL=\"https://api.example.com\"\nTIMEOUT=30",
+      "updated": "API_URL = \"https://api.example.com\"\nTIMEOUT = 30",
+      "fix_explanation": "PEP 8 violation: Missing spaces around assignment operator. All variable assignments should have spaces around '='."
+    },
+    {
+      "id": 2,
+      "file": "utils.py",
+      "line_numbers": [2],
+      "original": "    import datetime; current_year = datetime.datetime.now().year",
+      "updated": "    import datetime\n    current_year = datetime.datetime.now().year",
+      "fix_explanation": "PEP 8 violation: Multiple statements on one line separated by semicolon. Each statement should be on its own line."
+    },
+    {
+      "id": 3,
+      "file": "scripts/run_app.py",
+      "line_numbers": [5],
+      "original": "    subprocess.run([sys.executable, \"../main.py\"])",
+      "updated": "    import os\n    script_dir = os.path.dirname(os.path.abspath(__file__))\n    main_py = os.path.join(script_dir, \"..\", \"main.py\")\n    subprocess.run([sys.executable, main_py])",
+      "fix_explanation": "Best practice: Use proper path handling with os.path instead of hardcoded relative paths for cross-platform compatibility."
+    }
+  ]
+}
