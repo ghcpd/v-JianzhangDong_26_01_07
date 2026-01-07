@@ -1,0 +1,78 @@
+[2026-01-07T02:14:59.878606Z] Running tests for environment: windows
+--- STDOUT ---
+..F                                                                      [100%]
+================================== FAILURES ===================================
+___________________________ test_flake8_compliance ____________________________
+
+    def test_flake8_compliance():
+        """Run flake8 over the project; the test fails if style issues remain."""
+        result = subprocess.run(["flake8", "."], capture_output=True, text=True)
+>       assert result.returncode == 0, f"flake8 reported issues:\n{result.stdout}{result.stderr}"
+E       AssertionError: flake8 reported issues:
+E         .\auto_test.py:1:80: E501 line too long (86 > 79 characters)
+E         .\auto_test.py:3:80: E501 line too long (89 > 79 characters)
+E         .\auto_test.py:60:80: E501 line too long (92 > 79 characters)
+E         .\auto_test.py:66:29: W292 no newline at end of file
+E         .\models\user.py:7:80: E501 line too long (82 > 79 characters)
+E         .\tests\test_project.py:19:80: E501 line too long (93 > 79 characters)
+E         .\tests\test_project.py:19:94: W292 no newline at end of file
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['flake8', '.'], returncode=1, stdout='.\\auto_test.py:1:80: E501 line too long (86 > 79 charact...E501 line too long (93 > 79 characters)\n.\\tests\\test_project.py:19:94: W292 no newline at end of file\n', stderr='').returncode
+
+tests\test_project.py:19: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_project.py::test_flake8_compliance - AssertionError: flake8...
+1 failed, 2 passed in 3.65s
+[2026-01-07T02:15:05.446240Z] TEST FAILED (exit code 1)
+
+[2026-01-07T02:15:26.339642Z] Running tests for environment: windows
+--- STDOUT ---
+..F                                                                      [100%]
+================================== FAILURES ===================================
+___________________________ test_flake8_compliance ____________________________
+
+    def test_flake8_compliance():
+        """Run flake8 over the project; the test fails if style issues remain."""
+        result = subprocess.run(["flake8", "."], capture_output=True, text=True)
+        if result.returncode != 0:
+            message = "flake8 reported issues:\n" + result.stdout + result.stderr
+>           raise AssertionError(message)
+E           AssertionError: flake8 reported issues:
+E           .\auto_test.py:61:80: E501 line too long (92 > 79 characters)
+E           .\auto_test.py:67:29: W292 no newline at end of file
+E           .\tests\test_project.py:21:38: W292 no newline at end of file
+
+tests\test_project.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_project.py::test_flake8_compliance - AssertionError: flake8...
+1 failed, 2 passed in 1.18s
+[2026-01-07T02:15:28.305876Z] TEST FAILED (exit code 1)
+
+[2026-01-07T02:15:52.492984Z] Running tests for environment: windows
+--- STDOUT ---
+..F                                                                      [100%]
+================================== FAILURES ===================================
+___________________________ test_flake8_compliance ____________________________
+
+    def test_flake8_compliance():
+        """Run flake8 over the project; the test fails if style issues remain."""
+        result = subprocess.run(["flake8", "."], capture_output=True, text=True)
+        if result.returncode != 0:
+            message = "flake8 reported issues:\n" + result.stdout + result.stderr
+>           raise AssertionError(message)
+E           AssertionError: flake8 reported issues:
+E           .\auto_test.py:68:29: W292 no newline at end of file
+
+tests\test_project.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_project.py::test_flake8_compliance - AssertionError: flake8...
+1 failed, 2 passed in 1.16s
+[2026-01-07T02:15:54.401138Z] TEST FAILED (exit code 1)
+
+[2026-01-07T02:16:07.796854Z] Running tests for environment: windows
+--- STDOUT ---
+...                                                                      [100%]
+3 passed in 1.12s
+[2026-01-07T02:16:10.788411Z] TEST PASSED
+
