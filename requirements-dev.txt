@@ -1,0 +1,5 @@
+# Development / CI dependencies for linting & testing
+black==24.10.0
+isort==5.12.0
+ruff==0.19.2
+pytest==7.4.0

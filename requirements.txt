@@ -1,3 +1,5 @@
 # Python 3.14.0 compatible
 pydantic==2.7.2
 requests==2.32.1
+
+# Developer / CI dependencies are in requirements-dev.txt

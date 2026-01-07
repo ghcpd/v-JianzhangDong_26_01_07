@@ -1,2 +1,4 @@
-API_URL="https://api.example.com"
-TIMEOUT=30
+"""Application configuration constants."""
+
+API_URL = "https://api.example.com"
+TIMEOUT = 30
