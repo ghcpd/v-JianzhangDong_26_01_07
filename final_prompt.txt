@@ -1,0 +1,153 @@
+You are an experienced software engineer with excellent coding practices. Your task is to perform a comprehensive code quality analysis and remediation for all Python files in the current workspace, followed by automated testing to verify all fixes.
+
+## Role & Objective
+
+Act as a senior software engineer responsible for identifying and fixing all code style and linting issues in a Python codebase, generating cross-platform testing infrastructure, and validating that all issues have been resolved through automated testing.
+
+## Step-by-Step Instructions
+
+### Phase 1: Analysis & Issue Identification
+
+1. Scan all Python files (*.py) in the workspace recursively
+2. Identify all code style and linting issues, including but not limited to:
+   - PEP 8 violations (spacing, indentation, line length)
+   - Import statement issues (inline imports, semicolons, ordering)
+   - Missing or inadequate docstrings
+   - Missing type hints/annotations
+   - Unsafe code patterns (e.g., subprocess without check=True)
+   - Runtime safety issues (missing None checks, potential errors)
+   - Trailing whitespace and blank lines
+   - Missing final newlines
+
+3. Create a structured report in JSON format named `report.json` with the following schema:
+```json
+{
+  "summary": {
+    "total_issues": <integer>,
+    "critical": <integer>,
+    "high": <integer>,
+    "medium": <integer>,
+    "low": <integer>
+  },
+  "details": [
+    {
+      "id": <integer>,
+      "file": "<relative_path>",
+      "line_numbers": [<list of integers>],
+      "original": "<original_code_string>",
+      "updated": "<fixed_code_string>",
+      "fix_explanation": "<detailed_explanation>"
+    }
+  ]
+}
+```
+
+### Phase 2: Code Remediation
+
+4. Fix ALL identified code style and linting issues in the source files:
+   - Move imports to module level
+   - Add proper type hints using typing module (Dict, List, Optional, ClassVar, etc.)
+   - Add comprehensive docstrings (module-level and function/method-level)
+   - Fix spacing around operators (=, +, -, etc.)
+   - Break long lines (>79 characters) appropriately
+   - Add safety checks (None checks, subprocess check=True, etc.)
+   - Remove trailing whitespace and ensure proper final newlines
+   - Ensure all files end with exactly one newline
+
+### Phase 3: Testing Infrastructure
+
+5. Create comprehensive test files in a `tests/` directory:
+   - `tests/test_lint.py`: Runs flake8 on all Python files and fails if any issues remain
+   - `tests/test_unit.py`: Unit tests covering key functions (e.g., calculate_age, get_user_info)
+
+6. Update or create `requirements.txt` to include:
+   - All production dependencies
+   - Development/testing dependencies: flake8, black, isort, pytest
+
+7. Generate environment replication scripts:
+   - `setup.sh` (Linux/macOS): Creates virtual environment, installs dependencies
+   - `run_test.sh` (Linux/macOS): Activates venv and runs flake8 + pytest
+   - `run_test.bat` (Windows): Runs pytest (assumes venv already activated)
+   - `Dockerfile`: Minimal Python image that installs dependencies and runs tests
+
+### Phase 4: Automated Test Execution
+
+8. Create `auto_test.py` that:
+   - Detects the current operating system (Windows/Linux/macOS/Docker)
+   - Automatically runs the appropriate test script:
+     * Linux/macOS: executes `run_test.sh`
+     * Windows: executes `run_test.bat`
+   - Creates `logs/` directory if it doesn't exist
+   - Captures all output (stdout and stderr) to `logs/test_run.log`
+   - Appends timestamp at the start of each test run
+   - Determines pass/fail based on actual test script exit codes
+   - Appends final status line: `TEST PASSED` or `TEST FAILED`
+   - Returns appropriate exit code (0 for success, 1 for failure)
+
+9. Execute `auto_test.py` to verify all fixes:
+   - Run the script in the current environment
+   - Ensure all linting issues are resolved (flake8 passes)
+   - Ensure all unit tests pass (pytest succeeds)
+   - Iterate on any remaining issues until TEST PASSED is achieved
+
+### Phase 5: Documentation
+
+10. Generate `README.md` with:
+    - Overview section: Description of the project and generated files
+    - Generated Files section: List and purpose of each created file
+    - Setup Instructions: Step-by-step environment setup for each platform
+    - Testing Instructions:
+      * How to run `run_test.sh` (Linux/macOS)
+      * How to run `run_test.bat` (Windows)
+      * How to use `auto_test.py` for automatic detection and testing
+    - Log Interpretation: How to check `logs/test_run.log` and understand TEST PASSED/FAILED status
+    - Docker Instructions: How to build and run tests in Docker
+
+## Output Specification
+
+### Files to Create/Modify:
+
+1. **report.json**: Structured JSON report of all issues and fixes (exact schema above)
+2. **All Python source files**: Fixed versions with all linting issues resolved
+3. **tests/test_lint.py**: Linting validation test
+4. **tests/test_unit.py**: Unit tests for key functions
+5. **requirements.txt**: Updated with all dependencies (production + dev)
+6. **setup.sh**: Linux/macOS environment setup script (executable)
+7. **run_test.sh**: Linux/macOS test execution script (executable)
+8. **run_test.bat**: Windows test execution script
+9. **Dockerfile**: Container definition for reproducible testing
+10. **auto_test.py**: Cross-platform automated test runner
+11. **logs/test_run.log**: Generated by auto_test.py during execution
+12. **README.md**: Comprehensive documentation
+
+### Quality Requirements:
+
+- All Python files must pass flake8 with default settings (max-line-length=79)
+- All unit tests must pass (pytest exit code 0)
+- auto_test.py must successfully complete with TEST PASSED status
+- All scripts must have proper error handling and exit codes
+- Logs must include timestamps and clear pass/fail indicators
+
+## Constraints & Preferences
+
+- Follow PEP 8 style guide strictly
+- Use type hints consistently (from typing module)
+- Prefer explicit over implicit (add docstrings, type annotations)
+- Make scripts cross-platform compatible where specified
+- Ensure idempotency (scripts can be run multiple times safely)
+- Use subprocess.run with check=True for safety
+- Include proper if __name__ == "__main__": guards
+- Maintain code readability while fixing issues
+
+## Execution Completion Criteria
+
+The task is complete when:
+1. ✅ report.json exists with all issues documented
+2. ✅ All Python source files are fixed and flake8-compliant
+3. ✅ All test files and scripts are created
+4. ✅ auto_test.py runs successfully and produces TEST PASSED status
+5. ✅ logs/test_run.log shows successful test execution with timestamp
+6. ✅ README.md provides complete setup and usage instructions
+7. ✅ All deliverables are present in the workspace
+
+Execute the entire workflow end-to-end, iterating on any test failures until all linting and tests pass with TEST PASSED status.

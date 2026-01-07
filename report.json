@@ -1,0 +1,59 @@
+{
+  "summary": {
+    "total_issues": 6,
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "utils.py",
+      "line_numbers": [2],
+      "original": "import datetime; current_year = datetime.datetime.now().year",
+      "updated": "import datetime\n\ndef calculate_age(birth_year: int) -> int:\n    \"\"\"Return age given birth year.\"\"\"\n    current_year = datetime.datetime.now().year",
+      "fix_explanation": "Moved import to module level, separated statements into distinct lines, added a docstring and a type annotation to follow PEP8 and improve clarity."
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [1, 2],
+      "original": "API_URL=\"https://api.example.com\"\nTIMEOUT=30",
+      "updated": "API_URL = \"https://api.example.com\"\nTIMEOUT = 30",
+      "fix_explanation": "Added spaces around assignment operators to follow PEP8 formatting rules. Added a module docstring."
+    },
+    {
+      "id": 3,
+      "file": "scripts/run_app.py",
+      "line_numbers": [1,2,4],
+      "original": "import subprocess\nimport sys\n\ndef run():\n    subprocess.run([sys.executable, \"../main.py\"])",
+      "updated": "import os\nimport subprocess\nimport sys\nfrom typing import NoReturn\n\ndef run() -> None:\n    \"\"\"Run the main application script.\"\"\"\n    script = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\", \"main.py\"))\n    subprocess.run([sys.executable, script], check=True)\n\nif __name__ == \"__main__\":\n    run()",
+      "fix_explanation": "Constructed an absolute path to the script, added check=True to ensure subprocess failures propagate, added a guard for executable execution, and included docstring and typing. This prevents silent failures and improves portability."
+    },
+    {
+      "id": 4,
+      "file": "models/user.py",
+      "line_numbers": [1,2,4],
+      "original": "class User:\n    _users = {1: {\"name\": \"Alice\", \"birth_year\": 1990}}\n\n    @classmethod\n    def get(cls, user_id):\n        return cls._users.get(user_id)",
+      "updated": "from typing import ClassVar, Dict, Optional\n\nclass User:\n    \"\"\"Simple in-memory user store.\"\"\"\n\n    _users: ClassVar[Dict[int, Dict[str, int]]] = {1: {\"name\": \"Alice\", \"birth_year\": 1990}}\n\n    @classmethod\n    def get(cls, user_id: int) -> Optional[Dict[str, int]]:\n        \"\"\"Return user dict by id or None if not found.\"\"\"\n        return cls._users.get(user_id)",
+      "fix_explanation": "Added type annotations and a class docstring to clarify types and improve static analysis."
+    },
+    {
+      "id": 5,
+      "file": "service.py",
+      "line_numbers": [1,3],
+      "original": "from models.user import User\n\ndef get_user_info(user_id):\n    return User.get(user_id)",
+      "updated": "from typing import Optional, Dict\nfrom models.user import User\n\ndef get_user_info(user_id: int) -> Optional[Dict[str, int]]:\n    \"\"\"Retrieve user info by id.\"\"\"\n    return User.get(user_id)",
+      "fix_explanation": "Added type annotations and a docstring for better readability and static checks."
+    },
+    {
+      "id": 6,
+      "file": "main.py",
+      "line_numbers": [3,4,5],
+      "original": "def main():\n    user_id = 1\n    info = get_user_info(user_id)\n    age = calculate_age(info['birth_year'])\n    print(f\"User {info['name']} is {age} years old.\")",
+      "updated": "def main() -> None:\n    \"\"\"Fetch and print user info for a sample user id.\"\"\"\n    user_id = 1\n    info: Optional[Dict[str, int]] = get_user_info(user_id)\n    if info is None:\n        print(f\"User with id {user_id} not found.\")\n        return\n    age = calculate_age(info[\"birth_year\"])\n    print(f\"User {info[\"name\"]} is {age} years old.\")",
+      "fix_explanation": "Added type annotations, a docstring, and a None check to avoid runtime errors when user data is missing."
+    }
+  ]
+}
