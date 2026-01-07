@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 4
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "config.py",
+      "line_numbers": [1],
+      "original": "API_URL=\"https://api.example.com\"",
+      "updated": "API_URL = \"https://api.example.com\"",
+      "fix_explanation": "Added whitespace around operator for better readability."
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [2],
+      "original": "TIMEOUT=30",
+      "updated": "TIMEOUT = 30",
+      "fix_explanation": "Added whitespace around operator for better readability."
+    },
+    {
+      "id": 3,
+      "file": "main.py",
+      "line_numbers": [1, 2],
+      "original": "from service import get_user_info\nfrom utils import calculate_age\ndef main():",
+      "updated": "from service import get_user_info\nfrom utils import calculate_age\n\n\ndef main():",
+      "fix_explanation": "Added two blank lines before function definition as per PEP8."
+    },
+    {
+      "id": 4,
+      "file": "main.py",
+      "line_numbers": [9, 10],
+      "original": "    print(f\"User {info['name']} is {age} years old.\")\nif __name__ == \"__main__\":",
+      "updated": "    print(f\"User {info['name']} is {age} years old.\")\n\n\nif __name__ == \"__main__\":",
+      "fix_explanation": "Added two blank lines after function definition as per PEP8."
+    },
+    {
+      "id": 5,
+      "file": "service.py",
+      "line_numbers": [1, 2],
+      "original": "from models.user import User\ndef get_user_info(user_id):",
+      "updated": "from models.user import User\n\n\ndef get_user_info(user_id):",
+      "fix_explanation": "Added two blank lines before function definition as per PEP8."
+    },
+    {
+      "id": 6,
+      "file": "scripts/run_app.py",
+      "line_numbers": [1, 2],
+      "original": "import subprocess\nimport sys\ndef run():",
+      "updated": "import subprocess\nimport sys\n\n\ndef run():",
+      "fix_explanation": "Added two blank lines before function definition as per PEP8."
+    },
+    {
+      "id": 7,
+      "file": "utils.py",
+      "line_numbers": [1, 2],
+      "original": "def calculate_age(birth_year):\n    import datetime; current_year = datetime.datetime.now().year\n    return current_year - birth_year",
+      "updated": "import datetime\n\n\ndef calculate_age(birth_year):\n    current_year = datetime.datetime.now().year\n    return current_year - birth_year",
+      "fix_explanation": "Moved import to top level and split multiple statements on one line."
+    }
+  ]
+}
