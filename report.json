@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 4
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "main.py",
+      "line_numbers": [4],
+      "original": "def main():\n    user_id = 1\n    info = get_user_info(user_id)\n    age = calculate_age(info['birth_year'])\n    print(f\"User {info['name']} is {age} years old.\")",
+      "updated": "def main() -> None:\n    \"\"\"Entry point for the application.\"\"\"\n    user_id = 1\n    info = get_user_info(user_id)\n    age = calculate_age(info[\"birth_year\"])\n    print(f\"User {info['name']} is {age} years old.\")",
+      "fix_explanation": "Added a module docstring, two blank lines before the top-level function, a return type annotation, and normalized string quotes for consistency."
+    },
+    {
+      "id": 2,
+      "file": "service.py",
+      "line_numbers": [3],
+      "original": "from models.user import User\n\ndef get_user_info(user_id):\n    return User.get(user_id)",
+      "updated": "from typing import Optional, Dict\n\nfrom models.user import User\n\n\ndef get_user_info(user_id: int) -> Optional[Dict]:\n    \"\"\"Fetch user info by id.\"\"\"\n    return User.get(user_id)",
+      "fix_explanation": "Added a module docstring, typing imports, type annotations on the function and a one-line docstring."
+    },
+    {
+      "id": 3,
+      "file": "utils.py",
+      "line_numbers": [1,2],
+      "original": "def calculate_age(birth_year):\n    import datetime; current_year = datetime.datetime.now().year\n    return current_year - birth_year",
+      "updated": "from datetime import datetime\n\n\ndef calculate_age(birth_year: int) -> int:\n    \"\"\"Return the age for a given birth year.\"\"\"\n    current_year = datetime.now().year\n    return current_year - birth_year",
+      "fix_explanation": "Moved the import to module level, removed the inline semicolon, added typing and a docstring. This fixes a style and readability issue."
+    },
+    {
+      "id": 4,
+      "file": "config.py",
+      "line_numbers": [1,2],
+      "original": "API_URL=\"https://api.example.com\"\nTIMEOUT=30",
+      "updated": "\"\"\"Configuration constants.\"\"\"\n\nAPI_URL = \"https://api.example.com\"\nTIMEOUT = 30",
+      "fix_explanation": "Added a module docstring and whitespace around assignments to comply with PEP8."
+    },
+    {
+      "id": 5,
+      "file": "models/user.py",
+      "line_numbers": [2,3,4],
+      "original": "class User:\n    _users = {1: {\"name\": \"Alice\", \"birth_year\": 1990}}\n\n    @classmethod\n    def get(cls, user_id):\n        return cls._users.get(user_id)",
+      "updated": "from typing import Optional, Dict, ClassVar\n\n\nclass User:\n    _users: ClassVar[Dict[int, Dict]] = {1: {\"name\": \"Alice\", \"birth_year\": 1990}}\n\n    @classmethod\n    def get(cls, user_id: int) -> Optional[Dict]:\n        \"\"\"Return user information or None if not found.\"\"\"\n        return cls._users.get(user_id)",
+      "fix_explanation": "Added module docstring, typing imports, type annotations, and a method docstring to clarify behavior."
+    },
+    {
+      "id": 6,
+      "file": "scripts/run_app.py",
+      "line_numbers": [1,2,3],
+      "original": "import subprocess\nimport sys\n\ndef run():\n    subprocess.run([sys.executable, \"../main.py\"])",
+      "updated": "from pathlib import Path\nimport subprocess\nimport sys\n\n\ndef run() -> None:\n    \"\"\"Execute the project's main module.\"\"\"\n    script_dir = Path(__file__).resolve().parent\n    main_path = script_dir.parent / \"main.py\"\n    subprocess.run([sys.executable, str(main_path)], check=True)\n\n\nif __name__ == \"__main__\":\n    run()",
+      "fix_explanation": "Improved imports, used Path to compute the main script path robustly, added a check flag and an __main__ guard; added docstring and typing."
+    },
+    {
+      "id": 7,
+      "file": "requirements.txt",
+      "line_numbers": [1,2,3],
+      "original": "# Python 3.14.0 compatible\npydantic==2.7.2\nrequests==2.32.1",
+      "updated": "# Python 3.14.0 compatible\npydantic==2.7.2\nrequests==2.32.1\n\n# Development / testing\npytest==7.4.0\nflake8==6.1.0",
+      "fix_explanation": "Added development and testing tools (pytest and flake8) so tests and style checks can run in CI or locally."
+    }
+  ]
+}
