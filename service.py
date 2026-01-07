@@ -1,4 +1,7 @@
+from typing import Optional, Dict
 from models.user import User
 
-def get_user_info(user_id):
+
+def get_user_info(user_id: int) -> Optional[Dict[str, int]]:
+    """Retrieve user info by id."""
     return User.get(user_id)
