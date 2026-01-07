@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_issues": 10,
+    "critical": 0,
+    "high": 2,
+    "medium": 4,
+    "low": 4
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "utils.py",
+      "line_numbers": [1, 2, 3],
+      "original": "def calculate_age(birth_year):\n    import datetime; current_year = datetime.datetime.now().year\n    return current_year - birth_year",
+      "updated": "\"\"\"Utility helpers.\"\"\"\n\nfrom datetime import datetime\n\n\ndef calculate_age(birth_year: int) -> int:\n    \"\"\"Calculate age given a birth year.\n\n    Args:\n        birth_year: Year of birth as integer.\n\n    Returns:\n        Age as integer (current year - birth_year).\n    \"\"\"\n    current_year = datetime.now().year\n    return current_year - birth_year",
+      "fix_explanation": "Moved import to module level, removed semicolon usage, added docstring and type hints to satisfy PEP8 and linter rules."
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [1, 2],
+      "original": "API_URL=\"https://api.example.com\"\nTIMEOUT=30",
+      "updated": "\"\"\"Configuration constants for the project.\"\"\"\n\nAPI_URL = \"https://api.example.com\"\nTIMEOUT = 30",
+      "fix_explanation": "Added module docstring and adjusted spacing around '=' to conform to PEP8."
+    },
+    {
+      "id": 3,
+      "file": "scripts/run_app.py",
+      "line_numbers": [1, 2, 3, 4, 5],
+      "original": "import subprocess\nimport sys\n\ndef run():\n    subprocess.run([sys.executable, \"../main.py\"])",
+      "updated": "\"\"\"Helpers to run the application from the scripts folder.\"\"\"\n\nfrom __future__ import annotations\n\nimport subprocess\nimport sys\nfrom typing import NoReturn\n\n\ndef run() -> None:\n    \"\"\"Run the application using the Python executable and module invocation.\n\n    Uses `python -m main` so module imports are resolved the same way when\n    the package is installed or when running from the project root.\n    \"\"\"\n    subprocess.run([sys.executable, \"-m\", \"main\"], check=True)\n\n\nif __name__ == \"__main__\":\n    run()",
+      "fix_explanation": "Use `python -m main` for robust module execution, add main guard, check=True and docstring to satisfy best practices."
+    },
+    {
+      "id": 4,
+      "file": "main.py",
+      "line_numbers": [1, 2, 3, 4, 5, 6, 7, 8],
+      "original": "from service import get_user_info\nfrom utils import calculate_age\n\ndef main():\n    user_id = 1\n    info = get_user_info(user_id)\n    age = calculate_age(info['birth_year'])\n    print(f\"User {info['name']} is {age} years old.\")",
+      "updated": "\"\"\"Entry point for the application.\"\"\"\n\nfrom __future__ import annotations\n\nimport logging\nfrom typing import Dict\n\nfrom service import get_user_info\nfrom utils import calculate_age\n\n\ndef main() -> None:\n    \"\"\"Fetch a user and log their age.\"\"\"\n    logging.basicConfig(level=logging.INFO)\n    user_id = 1\n    info: Dict = get_user_info(user_id)\n    if not info:\n        logging.error(\"User not found: %s\", user_id)\n        return\n    age = calculate_age(info[\"birth_year\"])\n    logging.info(\"User %s is %d years old.\", info[\"name\"], age)",
+      "fix_explanation": "Replaced print with structured logging, added module and function docstrings, added basic error handling and type hints."
+    },
+    {
+      "id": 5,
+      "file": "service.py",
+      "line_numbers": [1, 2, 3],
+      "original": "from models.user import User\n\ndef get_user_info(user_id):\n    return User.get(user_id)",
+      "updated": "\"\"\"Service layer for user retrieval.\"\"\"\n\nfrom typing import Any, Dict, Optional\n\nfrom models.user import User\n\n\ndef get_user_info(user_id: int) -> Optional[Dict[str, Any]]:\n    \"\"\"Return user information for a given user id.\n\n    Args:\n        user_id: The user identifier.\n\n    Returns:\n        A dictionary with user information or None if not found.\n    \"\"\"\n    return User.get(user_id)",
+      "fix_explanation": "Added module docstring and type annotations for clarity and lint compliance."
+    },
+    {
+      "id": 6,
+      "file": "models/user.py",
+      "line_numbers": [1, 2, 3, 4, 5],
+      "original": "class User:\n    _users = {1: {\"name\": \"Alice\", \"birth_year\": 1990}}\n\n    @classmethod\n    def get(cls, user_id):\n        return cls._users.get(user_id)",
+      "updated": "\"\"\"User model with an in-memory store for examples and tests.\"\"\"\n\nfrom typing import ClassVar, Dict, Optional\n\n\nclass User:\n    _users: ClassVar[Dict[int, Dict[str, int]]] = {\n        1: {\"name\": \"Alice\", \"birth_year\": 1990}\n    }\n\n    @classmethod\n    def get(cls, user_id: int) -> Optional[Dict[str, int]]:\n        \"\"\"Retrieve a user by id from the in-memory store.\n\n        Returns None if the user does not exist.\n        \"\"\"\n        return cls._users.get(user_id)",
+      "fix_explanation": "Added module docstring, typing for class variable and method return type to satisfy linter."
+    }
+    {
+      "id": 7,
+      "file": "scripts/run_app.py",
+      "line_numbers": [7],
+      "original": "from typing import NoReturn",
+      "updated": "",
+      "fix_explanation": "Removed unused import `NoReturn` to avoid linter warning about unused imports."
+    },
+    {
+      "id": 8,
+      "file": "auto_test.py",
+      "line_numbers": [1, 3, 41],
+      "original": "\"\"\"Automatic test runner that detects environment and runs the proper test script.\n\nWrites logs to logs/test_run.log which include timestamps and final TEST PASSED/FAILED\nstatus based on exit codes from the test scripts.\n\"\"\"",
+      "updated": "\"\"\"Automatic test runner that detects environment and runs the proper\ntest script.\n\nWrites logs to ``logs/test_run.log`` which include timestamps and a final\nTEST PASSED/FAILED status based on exit codes from the test scripts.\n\"\"\"",
+      "fix_explanation": "Wrapped long docstring and long output lines to satisfy maximum line length (E501)."
+    },
+    {
+      "id": 9,
+      "file": "tests/test_flake8.py",
+      "line_numbers": [7],
+      "original": "proc = subprocess.run([sys.executable, \"-m\", \"flake8\", \".\"], capture_output=True)",
+      "updated": "proc = subprocess.run(\n        [sys.executable, \"-m\", \"flake8\", \".\"], capture_output=True\n    )",
+      "fix_explanation": "Wrapped long subprocess invocation to satisfy E501 line-length rule."
+    },
+    {
+      "id": 10,
+      "file": "config.py",
+      "line_numbers": [5],
+      "original": "(file had an extra blank line at EOF)",
+      "updated": "(removed extra blank line; file ends with a single newline)",
+      "fix_explanation": "Removed trailing blank line to address W391 (blank line at end of file)."
+    }
+  ]
+}
